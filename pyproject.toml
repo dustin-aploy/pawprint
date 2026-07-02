@@ -1,0 +1,29 @@
+[build-system]
+requires = []
+build-backend = "build_backend"
+backend-path = ["."]
+
+[project]
+name = "pawprint"
+version = "0.1.0"
+description = "Declarative Pawprint contract and schema assets."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Aploy Pawprint Contributors" }]
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/dustin-aploy/pawprint"
+Repository = "https://github.com/dustin-aploy/pawprint"
+Issues = "https://github.com/dustin-aploy/pawprint/issues"

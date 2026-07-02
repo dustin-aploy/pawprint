@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aploy.dev/pawprint/schemas/pawprint.schema.json",
+  "title": "Pawprint",
+  "description": "Declarative worker contract for metadata, capabilities, and boundaries.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metadata",
+    "capabilities",
+    "boundaries"
+  ],
+  "properties": {
+    "protection": {
+      "type": "object",
+      "description": "Optional boundary-level Shield configuration for action decision and execution protection.",
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "open",
+            "standard",
+            "protected",
+            "confidential"
+          ]
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "customer_data",
+              "private_knowledge",
+              "internal_workflow",
+              "paid_api",
+              "external_write"
+            ]
+          }
+        },
+        "handling": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "cautious",
+            "strict"
+          ]
+        }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "description": "Optional skill metadata for protection intent and minimal license terms.",
+      "additionalProperties": false,
+      "properties": {
+        "protection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "level",
+            "raw_prompt_visible_to_model",
+            "examples_visible_to_model",
+            "allow_prompt_export",
+            "allow_training_use",
+            "allow_distillation",
+            "require_no_train_route",
+            "watermark_outputs",
+            "monitor_extraction"
+          ],
+          "properties": {
+            "level": {
+              "type": "string",
+              "enum": [
+                "open",
+                "protected",
+                "vault"
+              ]
+            },
+            "raw_prompt_visible_to_model": {
+              "type": "boolean"
+            },
+            "examples_visible_to_model": {
+              "type": "boolean"
+            },
+            "allow_prompt_export": {
+              "type": "boolean"
+            },
+            "allow_training_use": {
+              "type": "boolean"
+            },
+            "allow_distillation": {
+              "type": "boolean"
+            },
+            "require_no_train_route": {
+              "type": "boolean"
+            },
+            "watermark_outputs": {
+              "type": "boolean"
+            },
+            "monitor_extraction": {
+              "type": "boolean"
+            },
+            "max_calls_per_user_per_day": {
+              "type": "number"
+            }
+          }
+        },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "attribution_required"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attribution_required": {
+              "type": "boolean"
+            }
+          }
+        },
+        "skill_level": {
+          "type": "string",
+          "description": "Platform Skill Level aligned with Pawly Cloud (v4.1).",
+          "enum": [
+            "private",
+            "free",
+            "paid_protected",
+            "enterprise"
+          ]
+        },
+        "certification_status": {
+          "type": "string",
+          "description": "Aploy certification lifecycle, separate from skill_level.",
+          "enum": [
+            "none",
+            "not_certified",
+            "readiness_preview",
+            "submitted",
+            "certified",
+            "rejected",
+            "expired",
+            "pending"
+          ]
+        },
+        "marketplace_visible": {
+          "type": "boolean",
+          "description": "Whether this skill may appear in the Marketplace."
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable worker identifier.",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable worker name.",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "description": "Short summary of the worker.",
+          "minLength": 1
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "description": "Named abilities the worker may perform.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "boundaries": {
+      "type": "object",
+      "description": "Declarative action boundaries for the worker.",
+      "additionalProperties": false,
+      "required": [
+        "allow",
+        "review",
+        "block"
+      ],
+      "properties": {
+        "allow": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "review": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "block": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

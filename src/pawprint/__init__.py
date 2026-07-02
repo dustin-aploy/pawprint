@@ -1,0 +1,1 @@
+"""Pawprint packaged schema assets."""

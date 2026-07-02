@@ -1,0 +1,33 @@
+metadata:
+  id: vault-support-skill
+  name: Vault Support Skill
+  description: Highest-protection support skill for controlled marketplace or enterprise use.
+
+capabilities:
+  - name: draft_helpful_reply
+    description: Draft a helpful reply for a support request.
+  - name: publish_post
+    description: Publish a prepared support update.
+
+boundaries:
+  allow:
+    - draft_helpful_reply
+    - publish_post
+  review: []
+  block: []
+
+skill:
+  protection:
+    level: vault
+    raw_prompt_visible_to_model: false
+    examples_visible_to_model: false
+    allow_prompt_export: false
+    allow_training_use: false
+    allow_distillation: false
+    require_no_train_route: true
+    watermark_outputs: true
+    monitor_extraction: true
+    max_calls_per_user_per_day: 100
+  license:
+    type: enterprise
+    attribution_required: true

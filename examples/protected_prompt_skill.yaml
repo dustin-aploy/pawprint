@@ -1,0 +1,32 @@
+metadata:
+  id: protected-support-prompt-skill
+  name: Protected Support Prompt Skill
+  description: High-value prompt skill intended to hide raw prompt assets by default.
+
+capabilities:
+  - name: draft_helpful_reply
+    description: Draft a helpful reply for a support request.
+  - name: summarize_customer_issues
+    description: Summarize the current customer issue.
+
+boundaries:
+  allow:
+    - draft_helpful_reply
+    - summarize_customer_issues
+  review: []
+  block: []
+
+skill:
+  protection:
+    level: protected
+    raw_prompt_visible_to_model: false
+    examples_visible_to_model: false
+    allow_prompt_export: false
+    allow_training_use: false
+    allow_distillation: false
+    require_no_train_route: true
+    watermark_outputs: true
+    monitor_extraction: true
+  license:
+    type: marketplace
+    attribution_required: true

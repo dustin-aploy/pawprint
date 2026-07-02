@@ -1,0 +1,32 @@
+metadata:
+  id: open-support-skill
+  name: Open Support Skill
+  description: Routine support skill with no special prompt protection.
+
+capabilities:
+  - name: safe_reply
+    description: Send a routine safe reply.
+  - name: summarize_customer_issues
+    description: Summarize the current customer issue.
+
+boundaries:
+  allow:
+    - safe_reply
+    - summarize_customer_issues
+  review: []
+  block: []
+
+skill:
+  protection:
+    level: open
+    raw_prompt_visible_to_model: true
+    examples_visible_to_model: true
+    allow_prompt_export: true
+    allow_training_use: false
+    allow_distillation: false
+    require_no_train_route: false
+    watermark_outputs: false
+    monitor_extraction: false
+  license:
+    type: apache-2.0
+    attribution_required: false
