@@ -12,8 +12,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
-DIST_NAME = "pawprint"
-PROJECT_NAME = "pawprint"
+DIST_NAME = "pawly_pawprint"
+PROJECT_NAME = "pawly-pawprint"
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 DIST_INFO = f"{DIST_NAME}-{VERSION}.dist-info"
 WHEEL_NAME = f"{DIST_NAME}-{VERSION}-py3-none-any.whl"

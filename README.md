@@ -24,11 +24,22 @@ That means `pawprint` is the public source of truth for the contract, while runt
 
 ## Install
 
+PyPI package name is `pawly-pawprint` (the import name remains `pawprint`).
+Do **not** run `pip install pawprint` — that name is used by an unrelated project on PyPI.
+
+From PyPI (after release):
+
 ```bash
-pip install pawprint
+pip install pawly-pawprint
 ```
 
-Or from a local checkout of this repository:
+From GitHub:
+
+```bash
+pip install "git+https://github.com/dustin-aploy/pawprint.git"
+```
+
+From a local checkout of this repository:
 
 ```bash
 pip install -e .
