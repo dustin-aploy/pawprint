@@ -7,8 +7,11 @@
   "additionalProperties": false,
   "required": [
     "metadata",
-    "capabilities",
-    "boundaries"
+    "capabilities"
+  ],
+  "anyOf": [
+    {"required": ["boundaries"]},
+    {"required": ["skills"]}
   ],
   "properties": {
     "protection": {
@@ -230,6 +233,24 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "smart": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "skills": {
+      "type": "object",
+      "description": "Generated skill/action decision table. Each action maps to block, review, allow, or smart.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "enum": ["block", "review", "allow", "smart"]
         }
       }
     }

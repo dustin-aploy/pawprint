@@ -62,6 +62,21 @@ python -m pawprint.validate ./examples/basic_worker.yaml
 This only validates the declarative document against the public Pawprint schema.
 Runtime loading and conversion into executable config stay in `pawly`.
 
+## Generated Skill Action Tables
+
+Pawprint also accepts the compact form generated from a SkillService registry:
+
+```yaml
+skills:
+  customer-support:
+    get_order_status: allow
+    issue_refund: smart
+    export_customer_data: block
+```
+
+Each action has exactly one decision: `block`, `review`, `allow`, or `smart`.
+New generated actions should start as `block` until a user selects another value.
+
 ## Skill Protection Metadata
 
 Pawprint may optionally declare a small `skill` object for skill-protection and paid protected skill metadata:
