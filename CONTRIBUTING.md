@@ -1,6 +1,6 @@
 # Contributing
 
-`pawprint` is the home of the Aploy Pawprint worker identity + behavior boundary specification.
+`pawprint` is the schema for declaring agent action boundaries.
 
 Keep contributions small, readable, and developer-friendly.
 
@@ -16,8 +16,8 @@ Changes here should improve one of these areas:
 
 1. Keep the Pawprint worker card minimal.
 2. Prefer human-readable fields over clever abstraction.
-3. Do not add execution wiring, adapter config, or platform policy fields to the card.
-4. Keep internal schemas marked for internal use only.
+3. Do not add execution wiring or adapter-specific configuration to the card.
+4. Keep the public schema focused on portable declarations.
 
 ## Checklist
 

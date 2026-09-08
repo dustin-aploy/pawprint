@@ -8,14 +8,10 @@ The schema is intentionally small to minimize developer workload.
 
 - `open`: normal skill, no special protection.
 - `protected`: raw prompt and examples should not be exposed to model context by default.
-- `vault`: highest protection level, intended for high-value paid protected, marketplace, or enterprise skills.
+- `vault`: highest protection level for skills that need stricter handling.
 
-Pawprint declares protection intent only.
-
-- runtime enforcement is implementation-dependent
-- open `pawly` can read this metadata but does not enforce cloud-grade protection
-- `pawly-cloud` is where enforcement should live
-- anti-absorption is best-effort, not an absolute guarantee
+Pawprint declares intent only. The application that loads a Pawprint decides
+which runtime controls apply.
 
 ## Schema
 

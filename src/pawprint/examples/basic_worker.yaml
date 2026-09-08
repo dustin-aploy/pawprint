@@ -1,3 +1,4 @@
+# [SHARED Contract Example] Pawprint schema; execution capabilities depend on the selected Pawly product and Cloud plan.
 metadata:
   id: support-triage-worker
   name: Support Triage Worker

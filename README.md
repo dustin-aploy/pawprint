@@ -1,5 +1,8 @@
 # Pawprint
 
+**Product scope: [SHARED CONTRACT].** Pawprint is used by Open Pawly and Pawly
+Cloud; it is not a separate plan or product tier.
+
 `pawprint` is the contract/schema layer only.
 
 Contents:
@@ -10,15 +13,15 @@ Contents:
 - `docs/validation.md`: packaging and validation notes
 - `docs/protected_skills.md`: skill-protection schema notes
 
-This repo does not contain runtime logic and does not depend on `pawly` or `pawly-cloud`.
+This repo contains no runtime logic or network client. Runtime loading and
+execution belong to the application that consumes the contract.
 
 It may include lightweight developer tooling for schema validation, but runtime loading and conversion stay in `pawly`.
 
 Dependency direction:
 
 - `pawprint` depends on nobody in the split set.
-- `pawly` depends on `pawprint`.
-- `pawly-cloud` depends on `pawly` and `pawprint`.
+- Open Pawly depends on `pawprint`.
 
 That means `pawprint` is the public source of truth for the contract, while runtime behavior stays downstream.
 
@@ -79,12 +82,12 @@ New generated actions should start as `block` until a user selects another value
 
 ## Skill Protection Metadata
 
-Pawprint may optionally declare a small `skill` object for skill-protection and paid protected skill metadata:
+Pawprint may optionally declare a small `skill` object for skill metadata:
 
 - `skill.protection`
 - `skill.license`
 
-This schema declares protection intent only. It does not implement cloud enforcement, prompt shielding, no-train routing, export controls, watermarking, or anti-extraction systems.
+This schema declares intent only. Applications decide how to apply it at runtime.
 
 See `docs/protected_skills.md` for the schema, defaults, and examples.
 

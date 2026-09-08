@@ -23,16 +23,14 @@ Scope:
 
 - validates JSON or YAML documents against `schemas/pawprint.schema.json`
 - can normalize optional `skill.protection` defaults through `pawprint.validate.apply_skill_defaults(...)`
-- does not create runtime config objects
-- does not replace `pawly.load_pawprint_file(...)`
+- validates the contract only; it does not execute actions
 
 Runtime boundary:
 
 - `pawprint` owns declarative schema validation
-- `pawly` owns runtime loading, parsing, and conversion into internal `PawprintConfig`
+- an application runtime owns loading and applying the validated document
 
 Protected skill boundary:
 
 - `pawprint` can declare `skill.protection` and `skill.license`
-- `pawprint` does not enforce cloud-grade protection behavior
 - runtime enforcement is implementation-dependent
