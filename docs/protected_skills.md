@@ -1,5 +1,7 @@
 # Skill Protection Metadata
 
+**Product scope: [OSS].** Pawprint declares metadata; Cloud entitlement is enforced elsewhere.
+
 Pawprint supports a small optional `skill` object for declaring skill-protection intent.
 
 The schema is intentionally small to minimize developer workload.

@@ -1,5 +1,7 @@
 # Validation
 
+**Product scope: [OSS].**
+
 Primary assets:
 
 - `schemas/pawprint.schema.json`

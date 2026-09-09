@@ -1,5 +1,7 @@
 # Contributing
 
+**Product scope: [OSS].**
+
 `pawprint` is the schema for declaring agent action boundaries.
 
 Keep contributions small, readable, and developer-friendly.

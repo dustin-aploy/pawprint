@@ -1,5 +1,7 @@
 # Governance
 
+**Product scope: [OSS].**
+
 `pawprint` keeps the agent action-boundary schema small, stable, and easy to understand.
 
 ## Maintainer standard
